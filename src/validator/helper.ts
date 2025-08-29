@@ -1,10 +1,10 @@
 import type {ZodType,ZodError,z} from "zod";
-import type {ValidationResult} from "./types";
+import type {ValidationResult} from "./port";
 
 
 
 
-function normalizeFLatten(e:ZodError):{formErrors: string[], filesErrors: Record<string, string[]>} {
+function normalizeFLatten(e:ZodError):{formErrors: string[], fieldErrors: Record<string, string[]>} {
     const flat = e.flatten()
     const raw = flat.fieldErrors as Record<string, string[] | undefined>
 
@@ -12,7 +12,7 @@ function normalizeFLatten(e:ZodError):{formErrors: string[], filesErrors: Record
     for (const key of Object.keys(raw)) {
         filesErrors[key] = raw[key] ?? []
     }
-return{formErrors:flat.formErrors, filesErrors: filesErrors}
+return{formErrors:flat.formErrors, fieldErrors: filesErrors}
 }
 
 export function validate<T> (schema:ZodType<T>, data:unknown):ValidationResult<T> {
