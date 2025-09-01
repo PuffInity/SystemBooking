@@ -43,6 +43,7 @@ export async function assertValidateAsync<T> (schema:ZodType<T>,data:unknown):Pr
 }
 
 export {z}
+export {ZodType,ZodError}
 
 
 
