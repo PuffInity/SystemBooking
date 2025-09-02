@@ -1,4 +1,4 @@
-import type {ZodType} from "../../validator/helper";
+import type {ZodType} from "../helper";
 import {
     validate,
     validateAsync,

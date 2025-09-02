@@ -6,6 +6,8 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import hpp from "hpp";
 import compression from "compression";
+import session from 'express-session'
+import cookieParser from "cookie-parser";
 
 
 export const authLimiter: RequestHandler =
@@ -18,11 +20,11 @@ export const authLimiter: RequestHandler =
 });
 
 export function applySecurity(app: Application): void {
-    app.set("trust proxy", 1);
 
 
     app.use(express.json({ limit: "200kb" }));
     app.use(express.urlencoded({ limit: "200kb", extended: false }));
+    app.use(cookieParser())
 
 
     const whitelist = (process.env.CORS_ORIGINS ?? "http://localhost:3000")
@@ -42,7 +44,6 @@ export function applySecurity(app: Application): void {
 
 
     app.use(helmet({
-
         contentSecurityPolicy: process.env.NODE_ENV === "production" ? { useDefaults: true } : false,
         frameguard: { action: "deny" },
         referrerPolicy: { policy: "no-referrer" },
@@ -74,4 +75,19 @@ export function applySecurity(app: Application): void {
             return compression.filter(req, res);
         },
     }));
+
+    app.use(session({
+        name: 'sessionId',
+        secret: process.env.SESSION_SECTET!,
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            secure: process.env.NODE_ENV === 'production',
+            httpOnly: true,
+            maxAge: 1000 * 60 * 30,
+            sameSite: "strict",
+        }
+    }))
+
+
 }
