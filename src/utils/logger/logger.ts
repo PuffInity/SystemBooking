@@ -1,5 +1,6 @@
 import morgan from 'morgan'
-import { createLogger, format as wFormat, transports } from "winston";
+import {createLogger, format as wFormat, transports} from "winston";
+import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta} from "./logger-interface";
 import { format as lfFormat, type TransformableInfo } from "logform";
 import DailyRotateFile from 'winston-daily-rotate-file'
 import path from 'path'
@@ -107,8 +108,61 @@ transports: [
             format: fileFormat,
         })]: [] ),
     ],
+    rejectionHandlers : [
+        new transports.Console({format:consoleFormat}),
+        ...(isProd ? [ new DailyRotateFile({
+            dirname: logsDir,
+            filename: 'rejection-%DATE%.log',
+            datePattern: 'YYYY-MM-DD',
+            zippedArchive: true,
+            maxSize: '10m',
+            maxFiles: '30d',
+            format: fileFormat
+        })] : [])
+    ]
 });
 
+
+class WinstonLoggerAdapter implements ILogger {
+    constructor(
+        private winston: WinstonLogger,
+        private baseContext: LogContext = {}
+    ) {}
+
+
+    info(message:string,meta: Record<string, unknown> = {}): void {
+        const logMeta: LogMeta = {...this.baseContext, ...meta};
+        this.winston.info(message,logMeta)
+    };
+
+    error(message:string, meta: Record<string, unknown> = {}): void {
+        const logMeta: LogMeta = {...this.baseContext, ...meta};
+        this.winston.error(message,logMeta)
+    }
+
+    warn(message: string,meta:Record<string, unknown> = {}): void {
+        const logMeta: LogMeta = {...this.baseContext, ...meta}
+        this.winston.warn(message,logMeta)
+    }
+
+    debug(message: string, meta: Record<string, unknown> = {}): void {
+        const logMeta: LogMeta = {...this.baseContext, ...meta}
+        this.winston.debug(message, logMeta)
+    }
+}
+
+export class AppLoggerFactory implements ILoggerFactory {
+    constructor(private winstonLogger: WinstonLogger) {}
+    createLogger(context: LogContext = {} ): ILogger {
+        return new WinstonLoggerAdapter(this.winstonLogger, context)
+    }
+}
+
+export const loggerFactory: ILoggerFactory = new AppLoggerFactory(logger)
+
+export const createAppLogger = (context?: LogContext):ILogger => {
+    return loggerFactory.createLogger(context)
+}
 
 
 morgan.token("req-id", (req) => (req.headers["x-request-id"] as string) || "-");

@@ -1,7 +1,7 @@
 import express from "express";
 import * as path from "node:path";
 import cookieParser from "cookie-parser";
-import {requestLogger} from './utils/logger'
+import {requestLogger} from './utils/logger/logger'
 
 const app = express();
 
