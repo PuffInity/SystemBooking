@@ -46,7 +46,7 @@ export function createConfig(logger?: ILogger): ConfigInterface {
         portType: port.portType,
         host: process.env.HOST || '0.0.0.0',
         environment: process.env.NODE_ENV || 'development',
-        gracefulShutdownTimeout: 10000,
+        gracefulShutdownTimeout: 1000 * 70,
     }
 }
 

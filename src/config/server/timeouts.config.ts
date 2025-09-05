@@ -1,11 +1,10 @@
 import {Server} from 'http'
 
 export const applyTimeout = (server: Server) => {
-    server.keepAliveTimeout = 1000 * 65;
-
-    server.headersTimeout = 1000 * 66;
+    server.headersTimeout = 1000 * 10;
 
     server.requestTimeout = 1000 * 30;
+    server.keepAliveTimeout = 1000 * 60;
 
-    server.timeout = 1000 * 60;
+    server.timeout = 1000 * 65;
 }
