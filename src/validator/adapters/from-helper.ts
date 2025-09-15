@@ -1,12 +1,12 @@
-import type {ZodType} from "../helper";
+import type {ZodType} from "../helper.js";
 import {
     validate,
     validateAsync,
     assertValidate,
     assertValidateAsync,
-} from "../helper";
-import type {ValidationResult,ValidationFailure} from "../port";
-import {ValidationError} from "../port";
+} from "../helper.js";
+import type {ValidationResult,ValidationFailure} from "../port.js";
+import {ValidationError} from "../port.js";
 
 
 export function makeValidationFromHelder<T>(schema:ZodType<T>) {

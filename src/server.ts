@@ -1,13 +1,13 @@
 import http from 'http';
-import app from './app'
-import {createAppLogger} from './utils/logger/logger'
-import {createConfig} from "./config/server/server.config";
-import {applyTimeout} from "./config/server/timeouts.config";
-import {ShutdownServer} from "./server/shutdown.server";
-import {startServer} from "./server/start.server";
-import {HealthMonitor} from "./server/health.server";
-import {processHandlers} from "./server/process.server";
-import {ConnectionsTracker} from "./server/connections.server";
+import app from './app.js'
+import {createAppLogger} from './utils/logger/logger.js'
+import {createConfig} from "./config/server/server.config.js";
+import {applyTimeout} from "./config/server/timeouts.config.js";
+import {ShutdownServer} from "./server/shutdown.server.js";
+import {startServer} from "./server/start.server.js";
+import {HealthMonitor} from "./server/health.server.js";
+import {processHandlers} from "./server/process.server.js";
+import {ConnectionsTracker} from "./server/connections.server.js";
 
 const serverLogger = createAppLogger({service: 'server'});
 

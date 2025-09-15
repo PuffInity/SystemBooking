@@ -1,5 +1,5 @@
 import type { RequestHandler} from "express";
-import {ErrorApp} from "../../errors/errorApp";
+import {ErrorApp} from "../../errors/errorApp.js";
 
 export const notFound :RequestHandler = (req,_res,next) => {
     const message = `Route ${req.originalUrl} not found`

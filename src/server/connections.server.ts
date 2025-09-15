@@ -1,6 +1,6 @@
 import {Server} from 'http';
 import {Socket} from 'net';
-import {ILogger} from "../utils/logger/logger-interface";
+import {ILogger} from "../utils/logger/logger-interface.js";
 
 export class ConnectionsTracker {
     private activeConnections = new Set<Socket>();

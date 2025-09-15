@@ -1,5 +1,5 @@
 import {Router} from "express";
-import {notFound} from "../middlewares/errors/not-found.middlewares";
+import {notFound} from "../middlewares/errors/not-found.middlewares.js";
 
 const router = Router();
 

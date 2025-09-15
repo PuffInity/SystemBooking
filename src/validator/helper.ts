@@ -1,5 +1,5 @@
 import type {ZodType,ZodError,z} from "zod";
-import type {ValidationResult} from "./port";
+import type {ValidationResult} from "./port.js";
 
 
 

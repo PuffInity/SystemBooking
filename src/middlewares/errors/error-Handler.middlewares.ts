@@ -1,8 +1,8 @@
 import type {ErrorRequestHandler} from 'express'
 import createError from 'http-errors'
 import {z, ZodError} from "zod";
-import {ErrorApp} from "../../errors/errorApp";
-import {StrictErrorHandler,ErrorResponse} from '../../errors/types.error'
+import {ErrorApp} from "../../errors/errorApp.js";
+import {StrictErrorHandler,ErrorResponse} from '../../errors/types.error.js'
 
 
 function isJsonParseError(e: unknown): e is { type: 'entity.parse.failed'; message?: string } {

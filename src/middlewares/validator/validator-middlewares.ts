@@ -1,8 +1,8 @@
 import {Request,Response,NextFunction} from "express";
 import {ParamsDictionary,Query} from 'express-serve-static-core'
-import {makeValidationFromHelder} from "../../validator/adapters/from-helper";
-import {ZodType} from "../../validator/helper";
-import {ValidationError} from "../../validator/port";
+import {makeValidationFromHelder} from "../../validator/adapters/from-helper.js";
+import {ZodType} from "../../validator/helper.js";
+import {ValidationError} from "../../validator/port.js";
 
 export interface ValidationOptions {
     continuedOrError?: boolean;
@@ -21,7 +21,7 @@ export interface TypedRequestParams<T> extends Request{
 }
 
 export function validateBody<TBody> (schema:ZodType<TBody>,options: ValidationOptions) {
-    const validator = makeValidationFromHelder(schema)
+    const validator = makeValidationFromHelder<TBody>(schema)
     const {
         continuedOrError = false,
         messageError = 'Validate body error',
@@ -31,7 +31,8 @@ export function validateBody<TBody> (schema:ZodType<TBody>,options: ValidationOp
     return (req: TypedRequestBody<TBody>,res:Response,next:NextFunction)=> {
         //console
         try{
-            req.body = validator.validateOrThrow(req.body)
+            const parsed = validator.validateOrThrow(req.body)
+            req.body = parsed;
             //console
             next()
         }catch (error) {

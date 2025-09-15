@@ -1,7 +1,7 @@
 import {Server} from "http";
-import {ILogger} from "../utils/logger/logger-interface";
-import {ConfigInterface} from "../config/server/server.config";
-import server from "../server";
+import {ILogger} from "../utils/logger/logger-interface.js";
+import {ConfigInterface} from "../config/server/server.config.js";
+
 
 export function startServer(
     server: Server,

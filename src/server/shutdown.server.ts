@@ -1,8 +1,8 @@
 import {clearTimeout} from "node:timers";
 import {Server} from 'http'
-import {ILogger} from "../utils/logger/logger-interface";
-import {ConnectionsTracker} from "./connections.server";
-import {HealthMonitor} from "./health.server";
+import {ILogger} from "../utils/logger/logger-interface.js";
+import {ConnectionsTracker} from "./connections.server.js";
+import {HealthMonitor} from "./health.server.js";
 
 
 export class ShutdownServer {

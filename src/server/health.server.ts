@@ -1,6 +1,6 @@
-import {ILogger} from "../utils/logger/logger-interface";
-import {ConfigInterface} from "../config/server/server.config";
-import {ConnectionsTracker} from "./connections.server";
+import {ILogger} from "../utils/logger/logger-interface.js";
+import {ConfigInterface} from "../config/server/server.config.js";
+import {ConnectionsTracker} from "./connections.server.js";
 import {clearInterval} from "node:timers";
 
 export class HealthMonitor {

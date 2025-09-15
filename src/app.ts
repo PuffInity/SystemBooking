@@ -1,8 +1,12 @@
 import express from "express";
-import {errorHandler} from "./middlewares/errors/error-Handler.middlewares";
-import {applySecurity,authLimiter} from "./config/security";
-import {requestLogger} from "./utils/logger/logger";
+import {errorHandler} from "./middlewares/errors/error-Handler.middlewares.js";
+import {applySecurity,authLimiter} from "./config/security.js";
+import {requestLogger} from "./utils/logger/logger.js";
 import * as path from 'node:path'
+import {fileURLToPath} from "node:url";
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 const app = express();
 

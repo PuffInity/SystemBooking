@@ -1,5 +1,5 @@
-import {ShutdownServer} from "./shutdown.server";
-import {ILogger} from "../utils/logger/logger-interface";
+import {ShutdownServer} from "./shutdown.server.js";
+import {ILogger} from "../utils/logger/logger-interface.js";
 
 
 export function processHandlers(gracefulShutdown: ShutdownServer, logger: ILogger): void {

@@ -1,4 +1,4 @@
-import {ILogger} from "../../utils/logger/logger-interface";
+import {ILogger} from "../../utils/logger/logger-interface.js";
 
 export interface ConfigInterface {
     port: string | number;
