@@ -1,6 +1,7 @@
 import morgan from 'morgan'
 import {createLogger, format as wFormat, transports} from "winston";
-import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta} from "./logger-interface";
+import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta,ClosableTransport,hasClose} from "./logger-interface";
+import TransportStream from  'winston-transport'
 import { format as lfFormat, type TransformableInfo } from "logform";
 import DailyRotateFile from 'winston-daily-rotate-file'
 import path from 'path'
@@ -148,6 +149,36 @@ class WinstonLoggerAdapter implements ILogger {
     debug(message: string, meta: Record<string, unknown> = {}): void {
         const logMeta: LogMeta = {...this.baseContext, ...meta}
         this.winston.debug(message, logMeta)
+    }
+
+async flush(): Promise<void> {
+    await new Promise<void>((resolve) => {
+        setImmediate(() => resolve())
+    })
+}
+
+
+async close(): Promise<void> {
+this.winston.close();
+
+    const transports: ReadonlyArray<TransportStream> = this.winston.transports;
+
+
+    for(const t of transports) {
+
+        try {
+            t.end()
+        }catch{}
+
+        if(hasClose(t)) {
+            try {
+
+                t.close()
+            }catch{
+            }
+        }
+    }
+    await new Promise<void>(resolve => setTimeout(resolve,25))
     }
 }
 

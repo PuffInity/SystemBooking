@@ -1,4 +1,4 @@
-import {clearInterval} from "node:timers";
+import {clearTimeout} from "node:timers";
 import {Server} from 'http'
 import {ILogger} from "../utils/logger/logger-interface";
 import {ConnectionsTracker} from "./connections.server";
@@ -7,6 +7,7 @@ import {HealthMonitor} from "./health.server";
 
 export class ShutdownServer {
     private isShuttingDown = false
+    private timer: NodeJS.Timeout | null = null
 
     constructor(
         private server: Server,
@@ -28,40 +29,54 @@ export class ShutdownServer {
 
     async shutdown(signal: string) {
         if (this.isShuttingDown) {
-            this.logger.warn(`Shutdown already in progress, ignoring ${signal}`)
+            console.warn(`Shutdown already in progress, ignoring ${signal}`)
             return;
         }
         this.isShuttingDown = true
         this.logger.info(`${signal} receiver. Starting graceful shutdown...`);
 
-        this.healthCheckInterval.stop()
+        try {
+            this.healthCheckInterval.stop()
+        } catch {
+        }
 
 
+        this.timer = setTimeout(() => {
+            try {this.forceCloseAll.forceCloseAll()} catch {}
+            this.logger.warn(`GracefulShutdown timeout of ${this.gracefulShutdownTimeout}ms reached, Forcing Exit...`)
+            setImmediate(() => process.exit(1));
+        }, this.gracefulShutdownTimeout)
+        this.timer?.unref()
         this.server.close(async (err) => {
+            if (this.timer) {
+                clearTimeout(this.timer);
+                this.timer = null
+            }
+
             if (err) {
                 this.logger.error('Error during server shutdown', {error: err.message});
+                await new Promise<void>(r => setImmediate(r))
                 process.exit(1)
                 return;
             }
             try {
                 this.logger.info('Closing external resources...');
 
+                try {this.forceCloseAll.forceCloseAll()} catch {}
 
-                this.logger.info('External resources closed')
+                await this.logger.flush?.()
+
+                await this.logger.close?.()
+                console.info('External resources closed')
             } catch (error) {
-                this.logger.error('Error closing external resources', {error});
+                console.error('Error closing external resources', {error});
             }
-            this.logger.info('Server shutdown complete')
-            setTimeout(() => process.exit(0), 100)
+            console.info('Server shutdown complete')
+            await new Promise<void>((r) => setImmediate(r))
+            process.exit(0)
         });
 
-        const forceShutdownTimer = setTimeout(async () => {
-            this.forceCloseAll.forceCloseAll()
-        }, this.gracefulShutdownTimeout)
-
-        forceShutdownTimer.unref()
     }
 }
-
 
 

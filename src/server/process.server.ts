@@ -4,7 +4,7 @@ import {ILogger} from "../utils/logger/logger-interface";
 
 export function processHandlers(gracefulShutdown: ShutdownServer, logger: ILogger): void {
 
-    process.on('SIGTERM', async () => {
+    process.once('SIGTERM', async () => {
         try {
             await gracefulShutdown.shutdown('SIGTERM')
         } catch (error) {
@@ -14,7 +14,7 @@ export function processHandlers(gracefulShutdown: ShutdownServer, logger: ILogge
     })
 
 
-    process.on('SIGINT', async () => {
+    process.once('SIGINT', async () => {
         try {
             await gracefulShutdown.shutdown('SIGINT')
         } catch (error) {

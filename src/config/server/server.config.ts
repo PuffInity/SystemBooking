@@ -25,9 +25,9 @@ export function confPort(logger?: ILogger) {
         portType = 'port'
         if (isNaN(port) || port < 1 || port > 65535) {
             if (logger) {
-                logger.error(`Invalid port value: ${process.env.port}`)
+                logger.error(`Invalid port value: ${process.env.PORT}`)
             } else {
-                console.error(`Invalid port value: ${process.env.port}`)
+                console.error(`Invalid port value: ${process.env.PORT}`)
             }
             process.exit(1)
         }

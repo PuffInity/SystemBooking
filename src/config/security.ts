@@ -63,7 +63,7 @@ export function applySecurity(app: Application): void {
         standardHeaders: true,
         legacyHeaders: false,
         message: "Too many requests, please try again later",
-        keyGenerator: (req: Request) => req.ip ?? "undefined",
+
     }));
 
     app.use(hpp());
@@ -78,7 +78,7 @@ export function applySecurity(app: Application): void {
 
     app.use(session({
         name: 'sessionId',
-        secret: process.env.SESSION_SECTET!,
+        secret: process.env.SESSION_SECRET || 'Test',
         resave: false,
         saveUninitialized: false,
         cookie: {
