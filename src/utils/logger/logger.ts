@@ -1,6 +1,6 @@
 import morgan from 'morgan'
 import {createLogger, format as wFormat, transports} from "winston";
-import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta,ClosableTransport,hasClose} from "./logger-interface";
+import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta,hasClose} from "./logger-interface";
 import TransportStream from  'winston-transport'
 import { format as lfFormat, type TransformableInfo } from "logform";
 import DailyRotateFile from 'winston-daily-rotate-file'
