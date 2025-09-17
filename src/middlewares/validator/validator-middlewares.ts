@@ -56,7 +56,6 @@ export function validateBody<TBody>(schema: ZodType<TBody>, options: ValidationO
                     originalUrl: req.originalUrl,
                     details: safeDetails,
                     continuedOrError: continuedOrError,
-                    requestId: req.get('X-Request-Id') ?? undefined
                     // userId: req.session?.userId
                     // userRole: req.session?.role
                 }
@@ -116,7 +115,6 @@ export function validateQuery<TQuery>(schema: ZodType<TQuery>, options: Validati
                     originalUrl: req.originalUrl,
                     details: safeDetails,
                     continuedOrError: continuedOrError,
-                    requestId: req.get('X-Request-Id') ?? undefined,
                     //userId: req.session?.userId
                     //role: req.session?.role
                 }
@@ -174,7 +172,6 @@ export function validateParams<TParams>(schema: ZodType<TParams>, options: Valid
                     originalUrl: req.originalUrl,
                     details: safeDetails,
                     continuedOrError: continuedOrError,
-                    requestId: req.get('X-Request-Id') ?? undefined,
                     //userId: req.session?.userId
                     //role: req.session?.role
                 }

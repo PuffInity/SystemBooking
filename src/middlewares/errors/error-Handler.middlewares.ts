@@ -5,6 +5,15 @@ import {ErrorApp} from "../../errors/errorApp.js";
 import {StrictErrorHandler,ErrorResponse} from '../../errors/types.error.js'
 import {createAppLogger} from "../../utils/logger/logger.js";
 
+function isHttpError(err: unknown): err is createError.HttpError {
+    return (
+        typeof err === "object" &&
+        err !== null &&
+        "status" in err &&
+        "message" in err
+    );
+}
+
 const errorLogger = createAppLogger({service:'Error-Handler'})
 
 function isJsonParseError(e: unknown): e is { type: 'entity.parse.failed'; message?: string } {
@@ -101,14 +110,12 @@ const strictErrorHandler: StrictErrorHandler = (err, req, res, _next) => {
     if(status >= 500) {
         errorLogger.error('Unhandled server error', {
             error: err,
-            requestId: requestId,
             status: status,
             path: req.url,
             method: req.method,})
     }else{
         errorLogger.warn('Client error', {
             error: err,
-            requestId: requestId,
             status: status,
             path: req.url,
             method: req.method
