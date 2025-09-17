@@ -24,4 +24,26 @@ export class ValidationError extends Error {
     }
 }
 
+export function compactValidationDetails(details:ValidationFailure) {
+    const formErrorCount = details.formErrors.length;
+
+    const fieldKeys = Object.keys(details.fieldErrors);
+
+    const fieldErrorCounts = Object.fromEntries(
+        Object.entries(details.fieldErrors).map(([field,errors]) => [field,errors.length])
+    )
+    const samples = Object.fromEntries(
+        Object.entries(details.fieldErrors).map(([field,errors]) => [
+            field,
+            errors.slice(0,1)
+        ])
+    );
+    return {
+        formErrorCount,
+        fieldKeys,
+        fieldErrorCounts,
+        samples
+    }
+}
+
 

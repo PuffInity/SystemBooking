@@ -3,7 +3,9 @@ import createError from 'http-errors'
 import {z, ZodError} from "zod";
 import {ErrorApp} from "../../errors/errorApp.js";
 import {StrictErrorHandler,ErrorResponse} from '../../errors/types.error.js'
+import {createAppLogger} from "../../utils/logger/logger.js";
 
+const errorLogger = createAppLogger({service:'Error-Handler'})
 
 function isJsonParseError(e: unknown): e is { type: 'entity.parse.failed'; message?: string } {
     return (
@@ -95,6 +97,24 @@ const strictErrorHandler: StrictErrorHandler = (err, req, res, _next) => {
     if (isDev && err instanceof Error && err.stack) {
         (body as { error: { stack?: string } }).error.stack = err.stack
     }
+
+    if(status >= 500) {
+        errorLogger.error('Unhandled server error', {
+            error: err,
+            requestId: requestId,
+            status: status,
+            path: req.url,
+            method: req.method,})
+    }else{
+        errorLogger.warn('Client error', {
+            error: err,
+            requestId: requestId,
+            status: status,
+            path: req.url,
+            method: req.method
+        })
+    }
+
 
     if (req.accepts('html')) {
         return res.status(status).render("error", {

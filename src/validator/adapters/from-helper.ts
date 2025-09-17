@@ -5,7 +5,7 @@ import {
     assertValidate,
     assertValidateAsync,
 } from "../helper.js";
-import type {ValidationResult,ValidationFailure} from "../port.js";
+import type {ValidationResult} from "../port.js";
 import {ValidationError} from "../port.js";
 
 
