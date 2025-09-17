@@ -3,6 +3,7 @@ import {errorHandler} from "./middlewares/errors/error-Handler.middlewares.js";
 import {applySecurity, authLimiter} from "./config/security.js";
 import {requestLogger} from "./utils/logger/logger.js";
 import {createAppLogger} from "./utils/logger/logger.js";
+import {requestIdMiddleware} from "./middlewares/request-id.middleware.js";
 import * as path from 'node:path'
 import {fileURLToPath} from "node:url";
 
@@ -14,6 +15,8 @@ const viewsPath = path.join(__dirname, 'views');
 const staticDir = path.join(__dirname, 'public')
 
 const app = express();
+
+app.use(requestIdMiddleware)
 
 app.use(requestLogger)
 

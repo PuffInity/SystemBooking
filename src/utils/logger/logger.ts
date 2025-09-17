@@ -4,6 +4,7 @@ import {ILogger,ILoggerFactory,LogContext,WinstonLogger,LogMeta,hasClose} from "
 import TransportStream from  'winston-transport'
 import { format as lfFormat, type TransformableInfo } from "logform";
 import DailyRotateFile from 'winston-daily-rotate-file'
+import {RequestContext} from "../request-context.js";
 import path from 'path'
 import fs from 'fs'
 
@@ -130,25 +131,25 @@ class WinstonLoggerAdapter implements ILogger {
         private baseContext: LogContext = {}
     ) {}
 
+    private withCtx(meta: Record<string, unknown> = {}) {
+        const requestId = RequestContext.getRequestId()
+        return requestId ? {requestId, ...meta} : {...meta}
+    }
 
     info(message:string,meta: Record<string, unknown> = {}): void {
-        const logMeta: LogMeta = {...this.baseContext, ...meta};
-        this.winston.info(message,logMeta)
+        this.winston.info(message,this.withCtx({...this.baseContext, ...meta}))
     };
 
     error(message:string, meta: Record<string, unknown> = {}): void {
-        const logMeta: LogMeta = {...this.baseContext, ...meta};
-        this.winston.error(message,logMeta)
+        this.winston.error(message,this.withCtx({...this.baseContext, ...meta}))
     }
 
     warn(message: string,meta:Record<string, unknown> = {}): void {
-        const logMeta: LogMeta = {...this.baseContext, ...meta}
-        this.winston.warn(message,logMeta)
+        this.winston.warn(message,this.withCtx({...this.baseContext, ...meta}))
     }
 
     debug(message: string, meta: Record<string, unknown> = {}): void {
-        const logMeta: LogMeta = {...this.baseContext, ...meta}
-        this.winston.debug(message, logMeta)
+        this.winston.debug(message,this.withCtx({...this.baseContext, ...meta}))
     }
 
 async flush(): Promise<void> {
