@@ -20,4 +20,4 @@ export const pgEnvSchema = z.object({
     APP_NAME: z.string().default('node-app')
 })
 
-export const bdConfig = pgEnvSchema.parse(process.env)
+export const dbConfig = pgEnvSchema.parse(process.env)
