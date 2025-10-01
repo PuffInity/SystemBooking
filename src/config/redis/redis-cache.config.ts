@@ -1,0 +1,23 @@
+import {BaseConfig, makeBaseConfig} from "./redis-base.config.js";
+import { redisConfig } from "../../validator/schemas/env/redis.schema.js";
+
+type CacheConfig = BaseConfig & {
+    keyPrefix: string;
+    defaultTTL: number;
+    maxValueSize: number;
+    compress: boolean;
+}
+
+export const redisCacheConfig: CacheConfig = {
+    ...makeBaseConfig({
+        host: redisConfig.REDIS_HOST,
+        port: redisConfig.REDIS_CACHE_PORT,
+        name: 'redis-cache',
+        password: redisConfig.REDIS_PASSWORD || undefined,
+        database: redisConfig.REDIS_CACHE_DB,
+        keyPrefix: 'cache:',
+    }),
+    defaultTTL: redisConfig.REDIS_CACHE_TTL,
+    maxValueSize: redisConfig.REDIS_CACHE_MAX_SIZE,
+    compress: redisConfig.REDIS_CACHE_COMPRESS,
+}
