@@ -19,5 +19,8 @@ export const mailEnvSchema = z.object({
 
     SMTP_TLS_REJECT_UNAUTHORIZED: z.coerce.boolean().default(true),
 
+    RATE_LIMIT: z.coerce.number().min(5).max(20),
     MAIL_FROM: z.string().min(5)
 })
+
+export const mailerConfig = mailEnvSchema.parse(process.env)
