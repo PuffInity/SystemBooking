@@ -7,6 +7,12 @@ export const stripeWebhookSecret = stripeConfig.STRIPE_WEBHOOK_SECRET;
 
 export const stripeLogLevel = stripeConfig.STRIPE_LOG_LEVEL;
 
+export const stripeWebhookTolerance = stripeConfig.STRIPE_WEBHOOK_TOLERANCE_S;
+
+export const stripeIdempotencyTTL = stripeConfig.STRIPE_IDEMPOTENCY_TTL_S;
+
+export const stripeIdempotencyPrefix = stripeConfig.STRIPE_IDEMPOTENCY_PREFIX;
+
 export const stripeClientOptions: Stripe.StripeConfig = {
     apiVersion: stripeConfig.STRIPE_API_VERSION as Stripe.LatestApiVersion,
     timeout: stripeConfig.STRIPE_TIMEOUT_MS,
