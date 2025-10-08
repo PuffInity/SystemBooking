@@ -1,7 +1,7 @@
 import{Pool,QueryResult,QueryResultRow} from "pg";
 import {createAppLogger} from "../utils/logger/logger.js";
 
-const migrationLogger = createAppLogger({service: 'Migration'})
+export const migrationLogger = createAppLogger({service: 'Migration'})
 
 export interface Migration {
     up(pool: Pool): Promise<void>;
