@@ -26,7 +26,6 @@ export class Migration003CreateMasterProfileTable extends BaseMigration {
             is_active          BOOLEAN NOT NULL DEFAULT TRUE
             created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),                            
             updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
-        );
     );`)
 
 
