@@ -20,6 +20,8 @@ export class Migration002CreateUserProfileTable extends BaseMigration {
             public_handle    TEXT UNIQUE,
             bio              TEXT,
             timezone         TEXT
+            created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),                            
+            updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );`)
 
 
