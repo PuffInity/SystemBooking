@@ -2,7 +2,7 @@ import {PoolClient} from 'pg'
 import {BaseMigration, migrationLogger} from "../migration-base.system.js";
 
 
-export class Migration009CreateBookingStatusHistoryTable extends BaseMigration {
+export class Migration010CreatePaymentsTable extends BaseMigration {
     async up(client: PoolClient): Promise<void> {
         try {
 

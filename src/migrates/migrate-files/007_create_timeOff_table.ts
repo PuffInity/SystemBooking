@@ -41,7 +41,7 @@ export class Migration007CreateTimeOffTable extends BaseMigration {
             await this.executeQuery(client, `
             DROP TRIGGER IF EXISTS trg_time_off_updated_at ON time_off;
             CREATE TRIGGER trg_time_off_updated_at
-            BEFORE UPDATE ON time_of
+            BEFORE UPDATE ON time_off
             FOR EACH ROW
             WHEN (OLD.* IS DISTINCT FROM NEW.*)
             EXECUTE FUNCTION set_updated_at();

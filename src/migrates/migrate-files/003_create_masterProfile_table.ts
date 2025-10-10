@@ -23,7 +23,7 @@ export class Migration003CreateMasterProfileTable extends BaseMigration {
             booking_window_days INTEGER NOT NULL DEFAULT 60 CHECK (booking_window_days >= 0),
             buffer_before_min  INTEGER NOT NULL DEFAULT 0 CHECK (buffer_before_min >= 0),
             buffer_after_min   INTEGER NOT NULL DEFAULT 0 CHECK (buffer_after_min >= 0),
-            is_active          BOOLEAN NOT NULL DEFAULT TRUE
+            is_active          BOOLEAN NOT NULL DEFAULT TRUE,
             created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),                            
             updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );`)

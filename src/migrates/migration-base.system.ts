@@ -23,10 +23,7 @@ export abstract class BaseMigration implements Migration {
             const message = error instanceof Error ? error.message : String(error);
             migrationLogger.error('error executing query', {message: message, query: query, params: params})
             throw error
-        }finally {
-            client.release()
         }
-
     }
 
 }
