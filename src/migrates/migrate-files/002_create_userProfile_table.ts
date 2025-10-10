@@ -19,7 +19,7 @@ export class Migration002CreateUserProfileTable extends BaseMigration {
             locale           TEXT, 
             public_handle    TEXT UNIQUE,
             bio              TEXT,
-            timezone         TEXT
+            timezone         TEXT,
             created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),                            
             updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );`)
