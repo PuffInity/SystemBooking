@@ -1,5 +1,5 @@
 
-type Code = '24-hours' | '2-hours' | 'complete' | 'register' | 'book' | 'cancel'
+export type Code = '24-hours' | '2-hours' | 'complete' | 'register' | 'book' | 'cancel'
 
 
 export type EmailTemplateRow  = {
