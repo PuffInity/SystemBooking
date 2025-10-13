@@ -1,4 +1,4 @@
-import {Currency} from "./services.type.js";
+import {Currency} from "./services.types.js";
 
 export type Status = 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'no_show'
 export type PaymentsStatus = 'unpaid' | 'pending' | 'paid' | 'widget'
