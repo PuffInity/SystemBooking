@@ -28,8 +28,8 @@ export type UserEntity = {
     isActive: boolean,
     emailVerified: Date | null,
     lastLogin: Date | null,
-    created: Date,
-    updated: Date,
+    createdAt: Date,
+    updatedAt: Date,
 }
 
 
