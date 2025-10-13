@@ -12,6 +12,8 @@ export type MasterProfileRow = {
     buffer_before_min: number,
     buffer_after_min: number,
     is_active: boolean,
+    created_at: Date,
+    updated_at: Date,
 };
 
 export type MasterProfileEntity = {
@@ -27,6 +29,8 @@ export type MasterProfileEntity = {
     bufferBeforeMin: number,
     bufferAfterMin: number,
     isActive: boolean,
+    createdAt: Date,
+    updatedAt: Date,
 };
 
 
