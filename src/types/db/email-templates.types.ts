@@ -1,10 +1,10 @@
 
-export type Code = '24-hours' | '2-hours' | 'complete' | 'register' | 'book' | 'cancel'
+export type CodeEmailTemplates = '24-hours' | '2-hours' | 'complete' | 'register' | 'book' | 'cancel'
 
 
 export type EmailTemplateRow  = {
     id: number,
-    code: Code,
+    code: CodeEmailTemplates,
     subject: string,
     body_markdown: string,
     is_active: boolean,
@@ -14,7 +14,7 @@ export type EmailTemplateRow  = {
 
 export type EmailTemplateEntity = {
     id: number,
-    code: Code,
+    code: CodeEmailTemplates,
     subject: string,
     bodyMarkdown: string,
     isActive: boolean,
@@ -22,7 +22,7 @@ export type EmailTemplateEntity = {
 }
 
 export type EmailTemplateInsert = {
-    code: Code,
+    code: CodeEmailTemplates,
     subject: string,
     bodyMarkdown: string,
     isActive?: boolean,
