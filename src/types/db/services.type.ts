@@ -1,4 +1,4 @@
-type Currency = 'USD'| 'EUR' | 'UAN' | 'CZK'
+export type Currency = 'USD'| 'EUR' | 'UAN' | 'CZK'
 
 
 export type ServicesRow = {
