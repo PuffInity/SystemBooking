@@ -4,7 +4,7 @@ type TimeHHMMSS = Brand<string, 'HH:MM:SS'>
 type Weekday = 1 | 2 | 3 | 4 | 5 | 6
 
 
-export type workingHoursRow = {
+export type WorkingHoursRow = {
     id: number,
     weekday: number,
     start_time: string,
@@ -14,7 +14,7 @@ export type workingHoursRow = {
     updated_at: Date,
 }
 
-export type workingHoursEntity = {
+export type WorkingHoursEntity = {
     id: number,
     weekday: Weekday,
     startTime: TimeHHMMSS,
@@ -24,14 +24,14 @@ export type workingHoursEntity = {
     updatedAt: Date,
 }
 
-export type workingHoursInsert = {
+export type WorkingHoursInsert = {
     weekday: Weekday,
     startTime: TimeHHMMSS,
     endTime: TimeHHMMSS,
 }
 
 
-export type workingHoursUpdate = Partial<{
+export type WorkingHoursUpdate = Partial<{
     weekday: Weekday,
     startTime: TimeHHMMSS,
     endTime: TimeHHMMSS,

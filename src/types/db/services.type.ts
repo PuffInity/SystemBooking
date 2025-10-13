@@ -1,7 +1,7 @@
 type Currency = 'USD'| 'EUR' | 'UAN' | 'CZK'
 
 
-export type servicesRow = {
+export type ServicesRow = {
     id: number,
     name: string,
     description: string | null,
@@ -15,7 +15,7 @@ export type servicesRow = {
 
 
 
-export type servicesEntity = {
+export type ServicesEntity = {
     id: number,
     name: string,
     description: string | null,
@@ -27,7 +27,7 @@ export type servicesEntity = {
     updatedAt: Date,
 }
 
-export type servicesInsert = {
+export type ServicesInsert = {
     name: string,
     description?: string | null,
     durationMin: number,
@@ -37,7 +37,7 @@ export type servicesInsert = {
 }
 
 
-export type servicesUpdate = Partial<{
+export type ServicesUpdate = Partial<{
     name: string,
     description: string | null,
     durationMin: number,

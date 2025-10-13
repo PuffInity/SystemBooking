@@ -1,6 +1,6 @@
 import {Email} from "./user.types.js";
 
-export type clientsRow = {
+export type ClientsRow = {
     id: number,
     user_id: number,
     full_name: string,
@@ -12,7 +12,7 @@ export type clientsRow = {
     updated_at: Date,
 }
 
-export type clientsEntity = {
+export type ClientsEntity = {
     id: number,
     userId: number,
     fullName: string,
@@ -25,7 +25,7 @@ export type clientsEntity = {
 }
 
 
-export type clientsInsert = {
+export type ClientsInsert = {
     userId: number,
     fullName: string,
     email: Email,
@@ -34,7 +34,7 @@ export type clientsInsert = {
     notesInternal: string | null,
 }
 
-export type clientsUpdate = Partial<{
+export type ClientsUpdate = Partial<{
     fullName: string,
     email: Email,
     phone: string | null,
