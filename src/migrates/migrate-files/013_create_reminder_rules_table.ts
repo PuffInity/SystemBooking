@@ -13,7 +13,7 @@ export class Migration013CreateReminderRulesTable extends BaseMigration {
             await this.executeQuery(client, `
             DO $$ BEGIN
             IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'reminder_code') THEN
-            CREATE TYPE reminder_code AS ENUM ('One-Month','One-Week','24-Hours','6-Hours','2-hours');
+            CREATE TYPE reminder_code AS ENUM ('One-Month','One-Week','24-Hours','6-Hours','2-Hours');
             END IF;
             END $$;
      `);
