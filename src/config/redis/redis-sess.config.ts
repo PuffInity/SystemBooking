@@ -9,7 +9,7 @@ type SessionConfig = BaseConfig & {
 
 export const redisSessionConfig: SessionConfig = {
     ...makeBaseConfig({
-        host: redisConfig.REDIS_HOST,
+        host: redisConfig.REDIS_SESSION_HOST,
         port: redisConfig.REDIS_SESSION_PORT,
         name: 'redis-session',
         password: redisConfig.REDIS_PASSWORD || undefined,

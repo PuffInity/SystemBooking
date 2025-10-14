@@ -1,8 +1,9 @@
 import {z} from 'zod'
 
 export const redisEnvSchema = z.object({
-    REDIS_HOST: z.string().min(1),
-    REDIS_PASSWORD: z.string().min(10).optional(),
+    REDIS_SESSION_HOST: z.string().min(1),
+    REDIS_CACHE_HOST: z.string().min(1),
+    REDIS_PASSWORD: z.string().optional(),
 
     REDIS_SESSION_PORT: z.coerce.number().min(1024).max(65535).int().positive(),
     REDIS_SESSION_DB: z.coerce.number().int().min(0).max(15),
