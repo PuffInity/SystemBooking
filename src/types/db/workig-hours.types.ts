@@ -1,12 +1,12 @@
 import {Brand} from "./user.types.js";
 
-type TimeHHMMSS = Brand<string, 'HH:MM:SS'>
+export type TimeHHMMSS = Brand<string, 'HH:MM:SS'>
 type Weekday = 1 | 2 | 3 | 4 | 5 | 6
 
 
 export type WorkingHoursRow = {
     id: number,
-    weekday: number,
+    weekday: Weekday,
     start_time: string,
     end_time: string,
     is_active: boolean,
