@@ -1,7 +1,7 @@
 import {UserRow,UserEntity,UserUpdate,UserInsert} from "../../types/db/user.types.js";
 import {toDate,toDateOrNull,toEmail,toPasswordHash} from "./helpers.mapper.js";
 
-export function mapRowToEntity  (row:UserRow): UserEntity {
+export function mapRowToEntityUser  (row:UserRow): UserEntity {
     if(!row.email) throw new Error('row.email is null but UserEntity.email is required')
     if(!row.password_hash) throw new Error('row.password_hash is null but UserEntity.passwordHash is required')
 
@@ -19,7 +19,7 @@ export function mapRowToEntity  (row:UserRow): UserEntity {
     }
 }
 
-export function toInsertRow (d: UserInsert) {
+export function toInsertRowUser (d: UserInsert) {
     return  {
         email: d.email,
         phone: d.phone ?? null,
@@ -31,7 +31,7 @@ export function toInsertRow (d: UserInsert) {
     } satisfies Partial<UserRow>
 }
 
-export function toUpdateRow(patch: UserUpdate) {
+export function toUpdateRowUser (patch: UserUpdate) {
     const out: Partial<UserRow> = {};
 
     if ('email' in patch) out.email = patch.email
