@@ -1,9 +1,5 @@
-import {Email,PasswordHash,UserRow,UserEntity,UserUpdate,UserInsert} from "../../types/db/user.types.js";
-
-const toEmail = (s: string): Email => s as Email
-const toPasswordHash = (s: string): PasswordHash => s as PasswordHash
-const toDateOrNull = (v: Date | string | null): Date | null => v == null ? null : (v instanceof Date ? v : new Date(v))
-const toDate = (v: Date | string): Date => (v instanceof Date ? v : new Date(v))
+import {UserRow,UserEntity,UserUpdate,UserInsert} from "../../types/db/user.types.js";
+import {toDate,toDateOrNull,toEmail,toPasswordHash} from "./helpers.mapper.js";
 
 export function mapRowToEntity  (row:UserRow): UserEntity {
     if(!row.email) throw new Error('row.email is null but UserEntity.email is required')
