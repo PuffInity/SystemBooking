@@ -16,7 +16,7 @@ export type ClientsEntity = {
     id: number,
     userId: number,
     fullName: string,
-    email: Email,
+    email: Email | null,
     phone: string | null,
     isGuest: boolean,
     notesInternal: string | null,
@@ -28,15 +28,15 @@ export type ClientsEntity = {
 export type ClientsInsert = {
     userId: number,
     fullName: string,
-    email: Email,
-    phone?: string | null,
+    email: Email | null,
+    phone: string | null,
     isGuest: boolean,
     notesInternal: string | null,
 }
 
 export type ClientsUpdate = Partial<{
     fullName: string,
-    email: Email,
+    email: Email | null,
     phone: string | null,
     isGuest: boolean,
     notesInternal: string | null,

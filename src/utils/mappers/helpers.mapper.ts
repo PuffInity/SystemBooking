@@ -8,3 +8,6 @@ export const toPasswordHash = (s: string): PasswordHash => s as PasswordHash
 export const toDateOrNull = (v: Date | string | null): Date | null => v == null ? null : (v instanceof Date ? v : new Date(v))
 
 export const toDate = (v: Date | string): Date => (v instanceof Date ? v : new Date(v))
+
+export const ifExistEmail = (email: string | null)  => {if (!email || email === '') { return null } else { return toEmail(email) } }
+export const ifExistPhone = (phone: string | null) => {if (!phone || phone === '') { return null } else { return phone }}
