@@ -50,7 +50,7 @@ export type EmailQueueInsert = {
 
 export type EmailQueueUpdate = Partial<{
     templateCode: Code,
-    scheduledAt: Date,
+    scheduledAt: Date | null,
     errorMessage: string,
     toEmail:Email,
 }>
