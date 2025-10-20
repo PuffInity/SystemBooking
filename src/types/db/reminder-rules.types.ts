@@ -30,6 +30,6 @@ export type ReminderRulesInsert = {
 }
 
 
-export type ReminderRulesUpdated = Partial<{
+export type ReminderRulesUpdate = Partial<{
     isEnabled?: boolean,
 }>
