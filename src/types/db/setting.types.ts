@@ -19,7 +19,7 @@ export type SettingInsert = {
     valueJson: Record<string,unknown>,
 };
 
-export type SettingUpdate = {
+export type SettingUpdate = Partial<{
     key: string,
     valueJson: Record<string, unknown>,
-};
+}>;
