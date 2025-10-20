@@ -29,7 +29,7 @@ export type EmailTemplateInsert = {
 }
 
 
-export type EmailTemplateUpdated = Partial<{
+export type EmailTemplateUpdate = Partial<{
     subject: string,
     bodyMarkdown: string,
     isActive: boolean,
