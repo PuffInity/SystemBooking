@@ -14,7 +14,7 @@ export type BookingStatusHistoryRow = {
 export type BookingStatusHistoryEntity = {
     id: number,
     bookingId: number,
-    fromStatus: Status,
+    fromStatus: Status | null,
     toStatus: Status,
     changedAt: Date,
     changedByUserId: number | null,
@@ -32,7 +32,6 @@ export type BookingStatusHistoryInsert = {
 }
 
 export type BookingStatusHistoryUpdate = Partial<{
-    bookingId: number,
     fromStatus: Status,
     toStatus: Status,
     changedAt: Date,
