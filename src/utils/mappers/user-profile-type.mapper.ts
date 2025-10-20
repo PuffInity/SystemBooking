@@ -9,7 +9,7 @@ export const mapRowToEntityUserProfile = (row: UserProfileRow ): UserProfileEnti
         avatarUrl: row.avatar_url,
         locale: row.locale ?? 'uk', // I’ll definitely change it later.
         publicHandle: row.public_handle ?? '', // I’ll definitely change it later.
-        bio: row.bio,
+        bio: row.bio ?? null,
         timezone: row.timezone ?? 'UTC', // I’ll definitely change it later.
         createdAt: toDate(row.created_at),
         updatedAt: toDate(row.updated_at),
@@ -17,16 +17,19 @@ export const mapRowToEntityUserProfile = (row: UserProfileRow ): UserProfileEnti
 }
 
 export const toInsertRowUserProfile = (d: UserProfileInsert) => {
-    return {
+    const out: Partial<UserProfileRow> = {
         user_id: d.userId,
         full_name: d.fullName,
         date_of_birth: d.dateOfBirth ?? null,
         avatar_url: d.avatarUrl ?? null,
         locale: d.locale,
         public_handle: d.publicHandle,
-        bio: d.bio ?? null,
         timezone: d.timezone,
-    } satisfies Partial<UserProfileRow>
+    };
+
+    if (d.bio !== undefined) out.bio = d.bio ?? null
+
+    return out satisfies Partial<UserProfileRow>
 }
 
 

@@ -6,20 +6,23 @@ export const mapRowToEntityTimeOff = (row: TimeOffRow):TimeOffEntity => {
         id: row.id,
         startsAt: toDate(row.starts_at),
         endsAt: toDate(row.ends_at),
-        reason: row.reason,
-        note: row.note,
+        reason: row.reason ?? null,
+        note: row.note ?? null,
         createdAt: toDate(row.created_at),
         updatedAt: toDate(row.updated_at),
     };
 }
 
 export const toInsertRowTimeOff = (d: TimeOffInsert) => {
-    return {
+    const out: Partial<TimeOffRow> = {
         starts_at: d.startsAt,
         ends_at: d.endsAt,
-        reason: d.reason ?? null,
-        note: d.note ?? null,
-    } satisfies  Partial<TimeOffRow>
+    };
+
+    if (d.reason !== undefined) out.reason = d.reason ?? null
+    if (d.note !== undefined) out.note = d.note ?? null
+
+    return out satisfies  Partial<TimeOffRow>
 }
 
 

@@ -3,15 +3,15 @@ import {toDate} from "./helpers.mapper.js";
 
 
 
-const mapRowToEntityMasterProfile = (row: MasterProfileRow):MasterProfileEntity => {
+export const mapRowToEntityMasterProfile = (row: MasterProfileRow):MasterProfileEntity => {
     return{
         id: row.id,
         userId: row.user_id,
         displayName: row.display_name,
         aboutMarkdown: row.about_markdown ?? null,
         publicPageSlug: row.public_page_slug ?? null,
-        address:row.address,
-        phonePublic: row.phone_public,
+        address:row.address ?? null,
+        phonePublic: row.phone_public ?? null,
         minNoticeMinutes: row.min_notice_minutes,
         bookingWindowDays: row.booking_window_days,
         bufferBeforeMin: row.buffer_before_min,
@@ -22,23 +22,26 @@ const mapRowToEntityMasterProfile = (row: MasterProfileRow):MasterProfileEntity 
     };
 }
 
-const toInsertRowMasterProfile = (d: MasterProfileInsert) => {
- return {
+export const toInsertRowMasterProfile = (d: MasterProfileInsert) => {
+    const out: Partial<MasterProfileRow> = {
         user_id: d.userId,
         display_name: d.displayName,
         about_markdown: d.aboutMarkdown ?? null,
         public_page_slug: d.publicPageSlug ?? null,
-        address: d.address ?? null,
-        phone_public: d.phonePublic ?? null,
         min_notice_minutes: d.minNoticeMinutes,
         booking_window_days: d.bookingWindowDays,
         buffer_before_min: d.bufferBeforeMin,
         buffer_after_min: d.bufferAfterMin,
-        is_active: d.isActive ?? true,
- } satisfies Partial<MasterProfileRow>
+    };
+
+    if (d.address !== undefined) out.address = d.address ?? null;
+    if (d.phonePublic !== undefined) out.phone_public = d.phonePublic ?? null;
+    if (d.isActive !== undefined) out.is_active = d.isActive
+
+   return out satisfies Partial<MasterProfileRow>
 }
 
-const toUpdateMasterProfile = (patch: MasterProfileUpdate) => {
+export const toUpdateMasterProfile = (patch: MasterProfileUpdate) => {
         const out: Partial<MasterProfileRow> = {}
         if ('displayName' in patch && patch.displayName !== undefined) out.display_name = patch.displayName;
         if ('aboutMarkdown' in patch) out.about_markdown = patch.aboutMarkdown ?? null;

@@ -20,15 +20,16 @@ export function mapRowToEntityUser  (row:UserRow): UserEntity {
 }
 
 export function toInsertRowUser (d: UserInsert) {
-    return  {
+    const out: Partial<UserRow> = {
         email: d.email,
         phone: d.phone ?? null,
         password_hash: d.passwordHash,
         role: d.role,
-        is_active: d.isActive ?? true,
-        email_verified_at: d.emailVerified ?? null,
-        last_login_at: d.lastLogin ?? null
-    } satisfies Partial<UserRow>
+    };
+    if (d.isActive !== undefined) out.is_active = d.isActive;
+    if (d.emailVerified !== undefined) out.email_verified_at = toDateOrNull(d.emailVerified) ?? null;
+    if (d.lastLogin !== undefined) out.last_login_at = toDateOrNull(d.lastLogin) ?? null;
+    return out satisfies Partial<UserRow>
 }
 
 export function toUpdateRowUser (patch: UserUpdate) {

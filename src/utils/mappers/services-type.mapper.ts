@@ -6,7 +6,7 @@ export const mapRowToEntityServices = (row: ServicesRow):ServicesEntity => {
     return{
         id: row.id,
         name: row.name,
-        description: row.description,
+        description: row.description ?? null,
         durationMin: row.duration_min,
         price: row.price,
         currency: row.currency,
@@ -18,14 +18,15 @@ export const mapRowToEntityServices = (row: ServicesRow):ServicesEntity => {
 
 
 export const toInsertRowServices = (d: ServicesInsert) => {
-    return {
+    const out: Partial<ServicesRow> = {
         name: d.name,
-        description: d.description ?? null,
         duration_min: d.durationMin,
         price: d.price,
         currency: d.currency,
         is_active: d.isActive,
-    } satisfies Partial<ServicesRow>
+    }
+    if (d.description !== undefined) out.description = d.description ?? null
+    return out satisfies Partial<ServicesRow>
 }
 
 

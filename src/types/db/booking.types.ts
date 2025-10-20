@@ -62,7 +62,7 @@ export type BookingUpdate = Partial<{
     status: Status,
     priceAtBooking: number,
     currency: Currency,
-    paymentStatus: PaymentsStatus
+    paymentStatus: PaymentsStatus,
     notesClients: string | null,
     notesInternal: string | null,
 }>
