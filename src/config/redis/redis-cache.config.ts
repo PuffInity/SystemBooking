@@ -10,7 +10,7 @@ type CacheConfig = BaseConfig & {
 
 export const redisCacheConfig: CacheConfig = {
     ...makeBaseConfig({
-        host: redisConfig.REDIS_HOST,
+        host: redisConfig.REDIS_CACHE_HOST,
         port: redisConfig.REDIS_CACHE_PORT,
         name: 'redis-cache',
         password: redisConfig.REDIS_PASSWORD || undefined,
