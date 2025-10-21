@@ -1,20 +1,20 @@
-import {SessionData} from "../../redisSess/data-redisSess.type.js";
+import {SessionData,sessionId,ttlSecond} from "../../redisSess/data-redisSess.type.js";
 
 
 export interface SessionReadRepository {
-    getSession (sessionId: string): Promise<SessionData | null>
-    hasSession (sessionId: string): Promise<boolean>
+    getSession (sessionId: sessionId): Promise<SessionData | null>
+    hasSession (sessionId: sessionId): Promise<boolean>
 
 }
 export interface SessionWriteRepository {
-    createSession (sessionId: string, data: SessionData,ttlSeconds: number): Promise<void>
-    updateSession (sessionId: string, data: SessionData): Promise<void>
-    refreshSession(sessionId: string): Promise<void>
-    deleteSession(sessionId: string): Promise<void>
+    createSession (sessionId: sessionId, data: SessionData,ttlSeconds: ttlSecond): Promise<void>
+    updateSession (sessionId: sessionId, data: SessionData): Promise<void>
+    refreshSession(sessionId: sessionId): Promise<void>
+    deleteSession(sessionId: sessionId): Promise<void>
 
 }
 export interface SessionTransactionalRepository {
-    rotateSession(oldSessionId: string, newSessionId: string, ttlSeconds?: number): Promise<void>
+    rotateSession(oldSessionId: sessionId, newSessionId: sessionId, ttlSeconds?: ttlSecond): Promise<void>
 }
 
 

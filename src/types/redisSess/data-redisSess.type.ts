@@ -1,4 +1,3 @@
-
 export type SessionData = {
     UserId: number,
     role: string,
@@ -6,3 +5,6 @@ export type SessionData = {
     createdAt: number,
     etag?: string,
 }
+
+export type sessionId = string;
+export type ttlSecond = number;
