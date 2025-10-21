@@ -1,7 +1,7 @@
 import {Currency} from "./services.types.js";
 
-type PaymentStatus = 'pending' | 'authorized' | 'paid' | 'failed' | 'refunded'
-type Provider = 'stripe' | 'cash' | 'card_terminal' | 'bank_transfer'
+export type PaymentStatus = 'pending' | 'authorized' | 'paid' | 'failed' | 'refunded'
+export type Provider = 'stripe' | 'cash' | 'card_terminal' | 'bank_transfer'
 
 export type PaymentsRow = {
     id: number,
