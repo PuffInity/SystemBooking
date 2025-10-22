@@ -1,11 +1,11 @@
-import {Code} from "./email-templates.types.js";
+import {CodeEmailTemplates} from "./email-templates.types.js";
 import {Email} from "./user.types.js";
 export type EmailStatus = 'scheduled' | 'sent' | 'failed' | 'cancelled'
 
 export type EmailQueueRow = {
     id: number,
     to_email: string,
-    template_code: Code,
+    template_code: CodeEmailTemplates,
     context_json: Record<string, unknown>,
     scheduled_at: Date | null,
     sent_at: Date | null,
@@ -21,7 +21,7 @@ export type EmailQueueRow = {
 export type EmailQueueEntity = {
     id: number,
     toEmail: Email,
-    templateCode: Code,
+    templateCode: CodeEmailTemplates,
     contextJson: Record<string, unknown>,
     scheduledAt: Date | null,
     sentAt: Date | null,
@@ -37,7 +37,7 @@ export type EmailQueueEntity = {
 
 export type EmailQueueInsert = {
     toEmail: Email,
-    templateCode?: Code,
+    templateCode?: CodeEmailTemplates,
     contextJson?: Record<string, unknown>,
     scheduledAt?: Date | null,
     sentAt?: Date | null,
@@ -49,7 +49,7 @@ export type EmailQueueInsert = {
 
 
 export type EmailQueueUpdate = Partial<{
-    templateCode: Code,
+    templateCode: CodeEmailTemplates,
     scheduledAt: Date | null,
     errorMessage: string,
     toEmail:Email,
